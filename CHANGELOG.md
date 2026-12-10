@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    point at infinity. This is the counterpart to the already existing serialization
    method `GE.to_bytes_compressed_with_infinity`.
 
+  - Added a new module `ecdsa` with the functions `ecdsa_sign_der_low_s` and
+    `ecdsa_verify_der_low_s` for signing and verifying ECDSA signatures. Signatures are
+    strictly DER-encoded (Bitcoin consensus rule, see
+    [BIP-66](https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki)) and have low
+    S values (Bitcoin policy rule, see
+    [BIP-146](https://github.com/bitcoin/bips/blob/master/bip-0146.mediawiki)). Verification
+    rejects signatures that violate either rule.
+
 ## [1.0.0] - 2025-03-31
 
 Initial release.
